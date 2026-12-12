@@ -1,3 +1,25 @@
+// Theme: light / dark, remembered in this browser
+(function () {
+    const root = document.documentElement;
+    const button = document.getElementById('theme-toggle');
+    const key = 'cask-vine-theme';
+    function apply(theme) {
+        root.classList.toggle('dark', theme === 'dark');
+        root.classList.toggle('light', theme === 'light');
+        button.textContent = theme === 'dark' ? '☀️' : '🌙';
+        button.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+    }
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (e) {}
+    apply(saved || 'dark');
+    button.addEventListener('click', () => {
+        const next = root.classList.contains('dark') ? 'light' : 'dark';
+        apply(next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+    });
+})();
+
 // --- CURATED 13-BOTTLE CATALOG ACROSS ALL WINE, SPIRITS, BEER & ZERO-PROOF CATEGORIES ---
 const catalog = [
     {
@@ -476,13 +498,13 @@ function handlePriceSlider(val) {
         maxInput.value = '';
     } else {
         label.textContent = `Up to $${num}`;
-        maxInput.value = num;
+        maxInput.value = localAmount(num);
     }
     applyFilters();
 }
 
 function handleMaxPriceInput(val) {
-    const num = parseInt(val, 10);
+    const num = Math.round(parseFloat(val) / activeRate());
     const slider = document.getElementById('filter-price-slider');
     const label = document.getElementById('price-slider-label');
     if (!num || num >= 350) {
@@ -572,8 +594,8 @@ function resetAllFilters() {
 function applyFilters() {
     const query = document.getElementById('search-input').value.trim().toLowerCase();
     const cat = document.getElementById('filter-category').value;
-    const minPrice = parseFloat(document.getElementById('filter-min-price').value) || 0;
-    const maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
+    const minPrice = usdFromInput('filter-min-price') || 0;
+    const maxPrice = usdFromInput('filter-max-price') || Infinity;
     const origin = document.getElementById('filter-origin').value;
     const sortBy = document.getElementById('sort-select').value;
 
@@ -623,8 +645,8 @@ function renderActiveChips(cat, minPrice, maxPrice, origin) {
     const container = document.getElementById('active-filter-chips');
     const chips = [];
     if (cat !== 'all') chips.push(cat);
-    if (minPrice > 0) chips.push(`Min $${minPrice}`);
-    if (maxPrice < Infinity) chips.push(`Max $${maxPrice}`);
+    if (minPrice > 0) chips.push(`Min $${Math.round(minPrice * 100) / 100}`);
+    if (maxPrice < Infinity) chips.push(`Max $${Math.round(maxPrice * 100) / 100}`);
     if (origin !== 'all') chips.push(`Origin: ${origin}`);
     if (activeAbv !== 'all') chips.push(`ABV: ${activeAbv.toUpperCase()}`);
     activeSizes.forEach(s => chips.push(s));
@@ -1071,3 +1093,123 @@ function showToast(message) {
         setTimeout(() => toast.remove(), 300);
     }, 3400);
 }
+
+// Currency: the app keeps every price in USD; this converts what is shown
+const CURRENCIES = {
+    USD: { symbol: '$', name: 'US Dollar', rate: 1 },
+    KES: { symbol: 'KSh\u00a0', name: 'Kenyan Shilling', rate: 129.5, decimals: 0 },
+    EUR: { symbol: '€', name: 'Euro', rate: 0.92 },
+    GBP: { symbol: '£', name: 'British Pound', rate: 0.79 },
+    AED: { symbol: 'AED\u00a0', name: 'UAE Dirham', rate: 3.67 },
+    ZAR: { symbol: 'R\u00a0', name: 'South African Rand', rate: 18.15 }
+};
+const CURRENCY_KEY = 'cask-vine-currency';
+let currencyCode = 'USD';
+let customRates = {};
+try {
+    const saved = JSON.parse(localStorage.getItem(CURRENCY_KEY)) || {};
+    if (CURRENCIES[saved.code]) currencyCode = saved.code;
+    customRates = saved.rates || {};
+} catch (e) {}
+
+function activeRate() {
+    return customRates[currencyCode] || CURRENCIES[currencyCode].rate;
+}
+function localAmount(usd) {
+    return Math.round(usd * activeRate());
+}
+function usdFromInput(id) {
+    return parseFloat(document.getElementById(id).value) / activeRate();
+}
+
+(function () {
+    const originals = new WeakMap();
+    const money = /\$\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
+
+    function convertText(node) {
+        const current = node.nodeValue;
+        let record = originals.get(node);
+        if (!record || record.out !== current) {
+            if (!current.includes('$')) return;
+            record = { src: current };
+        }
+        const currency = CURRENCIES[currencyCode];
+        let out = record.src;
+        if (currencyCode !== 'USD') {
+            out = out.replace(money, (match, whole, fraction) => {
+                const usd = parseFloat(whole.replace(/,/g, '') + (fraction || ''));
+                const digits = currency.decimals ?? (fraction ? fraction.length - 1 : 0);
+                return currency.symbol + (usd * activeRate()).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+            }).replace(/\(\$\)/g, `(${currency.symbol.trim()})`).replace(/^(\s*)\$(\s*)$/, `$1${currency.symbol.trim()}$2`);
+        }
+        record.out = out;
+        originals.set(node, record);
+        if (out !== current) node.nodeValue = out;
+    }
+
+    function convertTree(root) {
+        if (root.nodeType === Node.TEXT_NODE) return convertText(root);
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (!node.parentElement.closest('script, style, #currency-box')) convertText(node);
+        }
+    }
+
+    const box = document.createElement('div');
+    box.id = 'currency-box';
+    box.innerHTML = `
+        <label for="currency-select">Currency</label>
+        <select id="currency-select">${Object.entries(CURRENCIES).map(([code, c]) => `<option value="${code}">${code} - ${c.name}</option>`).join('')}</select>
+        <div id="currency-rate-row">1 USD = <input id="currency-rate" type="number" min="0" step="any" aria-label="Exchange rate"> <span id="currency-rate-code"></span> <button type="button" id="currency-reset">Reset</button></div>`;
+    document.querySelector('#sidebar > div').after(box);
+    const select = box.querySelector('#currency-select');
+    const rateInput = box.querySelector('#currency-rate');
+
+    // Typed price fields hold the selected currency
+    const priceInputs = ['filter-min-price', 'filter-max-price', 'sell-price', 'calc-tradein']
+        .map(id => document.getElementById(id)).filter(Boolean);
+    priceInputs.forEach(input => { input.dataset.min = input.min; input.dataset.step = input.step; });
+    let shownRate = 1;
+
+    function refresh() {
+        const rate = activeRate();
+        const symbol = CURRENCIES[currencyCode].symbol.trim();
+        select.value = currencyCode;
+        rateInput.value = rate;
+        box.querySelector('#currency-rate-code').textContent = currencyCode;
+        box.querySelector('#currency-rate-row').hidden = currencyCode === 'USD';
+        priceInputs.forEach(input => {
+            if (input.value !== '' && Number(input.value) !== 0) input.value = Math.round(input.value / shownRate * rate);
+            if (input.dataset.min) input.min = Math.floor(input.dataset.min * rate);
+            if (input.dataset.step) input.step = currencyCode === 'USD' ? input.dataset.step : 'any';
+            const prefix = input.parentElement.querySelector('span');
+            if (prefix) input.style.paddingLeft = symbol.length > 1 ? `${symbol.length * 0.55 + 1}rem` : '';
+        });
+        shownRate = rate;
+        convertTree(document.body);
+    }
+
+    function save() {
+        try { localStorage.setItem(CURRENCY_KEY, JSON.stringify({ code: currencyCode, rates: customRates })); } catch (e) {}
+    }
+    select.addEventListener('change', () => { currencyCode = select.value; save(); refresh(); });
+    rateInput.addEventListener('change', () => {
+        const value = parseFloat(rateInput.value);
+        if (value > 0) customRates[currencyCode] = value;
+        save(); refresh();
+    });
+    box.querySelector('#currency-reset').addEventListener('click', () => { delete customRates[currencyCode]; save(); refresh(); });
+
+    new MutationObserver(changes => {
+        changes.forEach(change => {
+            if (change.type === 'characterData') {
+                if (!change.target.parentElement?.closest('#currency-box')) convertText(change.target);
+            } else {
+                change.addedNodes.forEach(added => { if (added.parentElement && !added.parentElement.closest('#currency-box')) convertTree(added); });
+            }
+        });
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
+
+    document.addEventListener('DOMContentLoaded', refresh);
+})();

@@ -2234,3 +2234,387 @@ video {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ==== theme ==== */
+html.light hr:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  color: inherit
+}
+html.light a:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  color: inherit
+}
+html.light table {
+  border-color: inherit
+}
+html.light button:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *), html.light input:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *), html.light optgroup:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *), html.light select:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *), html.light textarea:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  color: inherit
+}
+html.light button, html.light input:where([type='button']), html.light input:where([type='reset']), html.light input:where([type='submit']) {
+  background-color: transparent
+}
+html.light input::-moz-placeholder, html.light textarea::-moz-placeholder {
+  color: rgb(86 98 117)
+}
+html.light input::placeholder, html.light textarea::placeholder {
+  color: rgb(86 98 117)
+}
+html.light .divide-obsidian-700\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(221 211 198 / 0.7)
+}
+html.light .border-cabernet-600\/50 {
+  border-color: rgb(221 211 198 / 0.5)
+}
+html.light .border-cabernet-600\/60 {
+  border-color: rgb(221 211 198 / 0.6)
+}
+html.light .border-cabernet-700\/60 {
+  border-color: rgb(221 211 198 / 0.6)
+}
+html.light .border-gold-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(212 163 89 / var(--tw-border-opacity, 1))
+}
+html.light .border-gold-400\/30 {
+  border-color: rgb(212 163 89 / 0.3)
+}
+html.light .border-gold-400\/40 {
+  border-color: rgb(212 163 89 / 0.4)
+}
+html.light .border-gold-400\/50 {
+  border-color: rgb(212 163 89 / 0.5)
+}
+html.light .border-obsidian-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(221 211 198 / var(--tw-border-opacity, 1))
+}
+html.light .border-obsidian-600\/80 {
+  border-color: rgb(221 211 198 / 0.8)
+}
+html.light .border-obsidian-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(221 211 198 / var(--tw-border-opacity, 1))
+}
+html.light .border-obsidian-700\/80 {
+  border-color: rgb(221 211 198 / 0.8)
+}
+html.light .border-white\/10 {
+  border-color: rgb(255 255 255 / 0.1)
+}
+html.light .border-white\/15 {
+  border-color: rgb(255 255 255 / 0.15)
+}
+html.light .bg-amber-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 119 6 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-black\/70 {
+  background-color: rgb(247 244 240 / 0.7)
+}
+html.light .bg-black\/75 {
+  background-color: rgb(247 244 240 / 0.75)
+}
+html.light .bg-black\/80 {
+  background-color: rgb(247 244 240 / 0.8)
+}
+html.light .bg-cabernet-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(155 59 71 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-cabernet-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 235 228 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-cabernet-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 235 228 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-cabernet-900\/60 {
+  background-color: rgb(241 235 228 / 0.6)
+}
+html.light .bg-cabernet-900\/70 {
+  background-color: rgb(241 235 228 / 0.7)
+}
+html.light .bg-cabernet-900\/90 {
+  background-color: rgb(241 235 228 / 0.9)
+}
+html.light .bg-emerald-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-gold-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(212 163 89 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-gold-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(200 138 54 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-gold-500\/15 {
+  background-color: rgb(200 138 54 / 0.15)
+}
+html.light .bg-gold-500\/20 {
+  background-color: rgb(200 138 54 / 0.2)
+}
+html.light .bg-obsidian-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 235 228 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-obsidian-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 249 247 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-obsidian-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 249 247 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-obsidian-900\/60 {
+  background-color: rgb(251 249 247 / 0.6)
+}
+html.light .bg-obsidian-900\/70 {
+  background-color: rgb(251 249 247 / 0.7)
+}
+html.light .bg-obsidian-900\/90 {
+  background-color: rgb(251 249 247 / 0.9)
+}
+html.light .bg-obsidian-900\/95 {
+  background-color: rgb(251 249 247 / 0.95)
+}
+html.light .bg-obsidian-950 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(247 240 247 / var(--tw-bg-opacity, 1))
+}
+html.light .bg-obsidian-950\/80 {
+  background-color: rgb(247 240 247 / 0.8)
+}
+html.light .bg-obsidian-950\/85 {
+  background-color: rgb(247 240 247 / 0.85)
+}
+html.light .bg-obsidian-950\/95 {
+  background-color: rgb(247 240 247 / 0.95)
+}
+html.light .from-cabernet-600 {
+  --tw-gradient-from: #722F37 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(114 47 55 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.light .from-cabernet-900 {
+  --tw-gradient-from: rgb(241 235 228) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(241 235 228 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.light .from-gold-400 {
+  --tw-gradient-from: #D4A359 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(212 163 89 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.light .from-gold-500 {
+  --tw-gradient-from: #C88A36 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(200 138 54 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.light .from-obsidian-950 {
+  --tw-gradient-from: rgb(247 240 247) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(247 240 247 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.light .via-gold-400 {
+  --tw-gradient-to: rgb(212 163 89 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #D4A359 var(--tw-gradient-via-position), var(--tw-gradient-to)
+}
+html.light .via-obsidian-950\/20 {
+  --tw-gradient-to: rgb(247 240 247 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(247 240 247 / 0.2) var(--tw-gradient-via-position), var(--tw-gradient-to)
+}
+html.light .via-transparent {
+  --tw-gradient-to: rgb(247 244 240 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)
+}
+html.light .to-black\/30 {
+  --tw-gradient-to: rgb(247 244 240 / 0.3) var(--tw-gradient-to-position)
+}
+html.light .to-cabernet-600 {
+  --tw-gradient-to: #722F37 var(--tw-gradient-to-position)
+}
+html.light .to-cabernet-900 {
+  --tw-gradient-to: rgb(241 235 228) var(--tw-gradient-to-position)
+}
+html.light .to-gold-400 {
+  --tw-gradient-to: #D4A359 var(--tw-gradient-to-position)
+}
+html.light .to-gold-600 {
+  --tw-gradient-to: #A66F24 var(--tw-gradient-to-position)
+}
+html.light .to-obsidian-800 {
+  --tw-gradient-to: rgb(251 249 247) var(--tw-gradient-to-position)
+}
+html.light .text-amber-300:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(139 112 24 / var(--tw-text-opacity, 1))
+}
+html.light .text-cabernet-500:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(155 59 71 / var(--tw-text-opacity, 1))
+}
+html.light .text-emerald-400:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(29 134 96 / var(--tw-text-opacity, 1))
+}
+html.light .text-gold-300:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(137 97 26 / var(--tw-text-opacity, 1))
+}
+html.light .text-gold-400:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(130 91 34 / var(--tw-text-opacity, 1))
+}
+html.light .text-gold-500:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(200 138 54 / var(--tw-text-opacity, 1))
+}
+html.light .text-obsidian-600:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(51 42 46 / var(--tw-text-opacity, 1))
+}
+html.light .text-obsidian-950:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(9 8 9 / var(--tw-text-opacity, 1))
+}
+html.light .text-parchment-100:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(115 91 48 / var(--tw-text-opacity, 1))
+}
+html.light .text-parchment-200:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(110 90 53 / var(--tw-text-opacity, 1))
+}
+html.light .text-parchment-300:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(91 83 68 / var(--tw-text-opacity, 1))
+}
+html.light .text-parchment-400:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(135 121 100 / var(--tw-text-opacity, 1))
+}
+html.light .selection\:bg-gold-500 *::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(200 138 54 / var(--tw-bg-opacity, 1))
+}
+html.light .selection\:bg-gold-500 *::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(200 138 54 / var(--tw-bg-opacity, 1))
+}
+html.light .selection\:text-obsidian-950 *::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(9 8 9 / var(--tw-text-opacity, 1))
+}
+html.light .selection\:text-obsidian-950 *::selection {
+  --tw-text-opacity: 1;
+  color: rgb(9 8 9 / var(--tw-text-opacity, 1))
+}
+html.light .selection\:bg-gold-500::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(200 138 54 / var(--tw-bg-opacity, 1))
+}
+html.light .selection\:bg-gold-500::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(200 138 54 / var(--tw-bg-opacity, 1))
+}
+html.light .selection\:text-obsidian-950::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(9 8 9 / var(--tw-text-opacity, 1))
+}
+html.light .selection\:text-obsidian-950::selection {
+  --tw-text-opacity: 1;
+  color: rgb(9 8 9 / var(--tw-text-opacity, 1))
+}
+html.light .placeholder\:text-parchment-400\/50::-moz-placeholder {
+  color: rgb(135 121 100 / 0.5)
+}
+html.light .placeholder\:text-parchment-400\/50::placeholder {
+  color: rgb(135 121 100 / 0.5)
+}
+html.light .placeholder\:text-parchment-400\/70::-moz-placeholder {
+  color: rgb(135 121 100 / 0.7)
+}
+html.light .placeholder\:text-parchment-400\/70::placeholder {
+  color: rgb(135 121 100 / 0.7)
+}
+html.light .hover\:border-gold-400:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(212 163 89 / var(--tw-border-opacity, 1))
+}
+html.light .hover\:border-gold-400\/50:hover {
+  border-color: rgb(212 163 89 / 0.5)
+}
+html.light .hover\:border-gold-400\/60:hover {
+  border-color: rgb(212 163 89 / 0.6)
+}
+html.light .hover\:bg-cabernet-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(114 47 55 / var(--tw-bg-opacity, 1))
+}
+html.light .hover\:bg-gold-400:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(212 163 89 / var(--tw-bg-opacity, 1))
+}
+html.light .hover\:bg-obsidian-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 235 228 / var(--tw-bg-opacity, 1))
+}
+html.light .hover\:bg-obsidian-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 235 228 / var(--tw-bg-opacity, 1))
+}
+html.light .hover\:bg-obsidian-800:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 249 247 / var(--tw-bg-opacity, 1))
+}
+html.light .hover\:bg-obsidian-850\/90:hover {
+  background-color: rgb(251 249 247 / 0.9)
+}
+html.light .hover\:bg-obsidian-900:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 249 247 / var(--tw-bg-opacity, 1))
+}
+html.light .hover\:from-gold-400:hover {
+  --tw-gradient-from: #D4A359 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(212 163 89 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.light .hover\:to-gold-300:hover {
+  --tw-gradient-to: #E8C587 var(--tw-gradient-to-position)
+}
+html.light .hover\:text-gold-300:hover:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(137 97 26 / var(--tw-text-opacity, 1))
+}
+html.light .hover\:text-gold-400:hover:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(130 91 34 / var(--tw-text-opacity, 1))
+}
+html.light .hover\:text-white:hover:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(35 26 26 / var(--tw-text-opacity, 1))
+}
+html.light .focus\:border-gold-400:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(212 163 89 / var(--tw-border-opacity, 1))
+}
+html.light .group:hover .group-hover\:text-gold-300:not(:where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500), :where(.bg-amber-600,.bg-emerald-500,.bg-gold-400,.bg-gold-500) *) {
+  --tw-text-opacity: 1;
+  color: rgb(137 97 26 / var(--tw-text-opacity, 1))
+}
+html.light { color-scheme: light; }
+#theme-toggle { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 1px solid rgb(128 128 128 / .4); background: #111827; color: #fff; font-size: 1.15rem; box-shadow: 0 6px 20px rgb(0 0 0 / .3); cursor: pointer; }
+html.dark #theme-toggle, html:not(.light).cask #theme-toggle { background: #f8fafc; color: #111827; }
+#toast-container { bottom: 4.75rem; }
+
+/* Currency switcher */
+#currency-box { margin: .75rem 1rem 0; padding: .6rem .75rem; border: 1px solid rgb(128 128 128 / .35); border-radius: .75rem; font-size: .75rem; flex-shrink: 0; }
+#currency-box label { display: block; font-weight: 700; margin-bottom: .35rem; opacity: .75; }
+#currency-box select, #currency-box input { background: transparent; color: inherit; border: 1px solid rgb(128 128 128 / .45); border-radius: .5rem; padding: .3rem .4rem; }
+#currency-box select { width: 100%; }
+#currency-box option { background: #fff; color: #111827; }
+#currency-box input { width: 5.5rem; }
+#currency-box button { text-decoration: underline; margin-left: .25rem; }
+#currency-rate-row { margin-top: .4rem; }
+#currency-rate-row[hidden] { display: none; }
